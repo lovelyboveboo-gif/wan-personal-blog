@@ -1,5 +1,11 @@
 {
   "files": [],
+  // [Todo 1] ตั้งค่า Path Alias "@/*" ให้ชี้ไปที่ src ตามวิธีติดตั้ง shadcn/ui
+  "compilerOptions": {
+    "paths": {
+      "@/*": ["./src/*"]
+    }
+  },
   "references": [
     { "path": "./tsconfig.app.json" },
     { "path": "./tsconfig.node.json" }
