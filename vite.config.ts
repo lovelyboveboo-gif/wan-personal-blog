@@ -8,9 +8,10 @@ import tailwindcss from '@tailwindcss/vite'
 export default defineConfig({
   plugins: [react(), tailwindcss()],
   // [Todo 1] ตั้งค่า Path Alias "@" ให้ชี้ไปที่โฟลเดอร์ src สำหรับ shadcn/ui
+  // [Fix] เปลี่ยน __dirname เป็น import.meta.dirname ตามที่ Vite แนะนำ (ไม่ให้ขึ้นคำเตือนตอนรัน dev server)
   resolve: {
     alias: {
-      '@': path.resolve(__dirname, './src'),
+      '@': path.resolve(import.meta.dirname, './src'),
     },
   },
 })
