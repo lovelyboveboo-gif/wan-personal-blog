@@ -74,19 +74,21 @@ function ArticleSection() {
         {/* [ArticleSection] เลือก Category ด้วย Select ของ shadcn/ui (แสดงเฉพาะจอ Mobile) */}
         <div className="flex flex-col gap-1 md:hidden">
           <p className="text-base font-medium text-stone-500">Category</p>
-          {/* [Rendering List สถานการณ์ที่ 2 Todo 2] ค่าเริ่มต้นเป็น "Highlight" ให้ตรงกับ value ของ SelectItem ที่สร้างจาก categories */}
-          <Select defaultValue="Highlight">
+          {/* [useState Step 3] ผูก Select กับ State category (value) เพื่อให้ค่าที่แสดงตรงกับปุ่มบน Desktop เสมอ
+              ใช้ Prop onValueChange อัปเดต State เมื่อผู้ใช้เลือก Category ใหม่ใน Dropdown */}
+          <Select value={category} onValueChange={(value) => setCategory(value)}>
             <SelectTrigger className="w-full bg-white px-4 text-base text-stone-500 data-[size=default]:h-12">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
               {/* [Rendering List สถานการณ์ที่ 2 Todo 2] ใช้ Array.map() วนลูป categories สร้าง SelectItem 1 ตัวต่อ 1 Category
                   แทนการเขียน SelectItem ซ้ำทีละตัว (หลัก DRY)
-                  ใช้ชื่อ Category เป็น key และ value เพราะไม่ซ้ำกัน */}
-              {categories.map((category) => (
-                <SelectItem key={category} value={category}>
+                  ใช้ชื่อ Category เป็น key และ value เพราะไม่ซ้ำกัน
+                  [useState Step 3] ตั้งชื่อตัวแปรในลูปเป็น item เพื่อไม่ให้ชนกับ State category */}
+              {categories.map((item) => (
+                <SelectItem key={item} value={item}>
                   {/* [Rendering List สถานการณ์ที่ 2 Todo 2] แสดงชื่อ Category จาก Array */}
-                  {category}
+                  {item}
                 </SelectItem>
               ))}
             </SelectContent>
