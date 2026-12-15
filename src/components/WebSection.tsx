@@ -1,6 +1,9 @@
 // [Modules Todo 1] รวม React Component ของหน้าเว็บไว้ในไฟล์นี้ แล้ว Export แบบ Named Export
 // เพื่อให้ไฟล์ App.tsx สั้นลง อ่านและแก้ไขง่ายขึ้น
 
+// [Modules Todo 2] Import Icon Linkedin และ Github จาก NPM Package lucide-react แบบ Named Import
+import { Linkedin, Github } from 'lucide-react'
+
 // [Modules Todo 1] ย้าย NavBar มาไว้ในไฟล์ WebSection.tsx และใช้ Named Export (export function)
 // [Todo 1] Component NavBar ตาม Figma: โลโก้ "hh." ด้านซ้าย และปุ่ม Log in / Sign up ด้านขวา
 export function NavBar() {
@@ -80,5 +83,55 @@ export function HeroSection() {
         </p>
       </div>
     </section>
+  )
+}
+
+// [Modules Todo 2] Component Footer ตาม Figma: "Get in touch" + Icon ช่องทางติดต่อด้านซ้าย และลิงก์ "Home page" ด้านขวา
+// เก็บไว้ในไฟล์เดียวกับ NavBar และ HeroSection และใช้ Named Export
+export function Footer() {
+  return (
+    // [Figma] พื้นหลังสี #EFEEEB สูง 144px (py-[60px]) ระยะขอบซ้ายขวา 120px
+    // [Responsive] Mobile: เรียงแนวตั้งและจัดกลาง (flex-col) / จอ md ขึ้นไป: ซ้าย-ขวาในแถวเดียว (md:flex-row)
+    <footer className="flex flex-col items-center gap-6 bg-[#EFEEEB] px-4 py-10 md:flex-row md:justify-between md:px-[120px] md:py-[60px]">
+      {/* [Footer] ข้อความ "Get in touch" และ Icon ช่องทางการติดต่อ */}
+      <div className="flex items-center gap-6">
+        <p className="text-base font-medium text-stone-800">Get in touch</p>
+
+        {/* [Footer] Icon วงกลมสีเข้ม ขนาด 24px ห่างกัน 16px */}
+        <div className="flex items-center gap-4">
+          {/* [Modules Todo 2] Icon Linkedin จาก lucide-react */}
+          <a
+            href="https://www.linkedin.com"
+            aria-label="LinkedIn"
+            className="flex size-6 items-center justify-center rounded-full bg-stone-700 text-white hover:bg-stone-500"
+          >
+            <Linkedin className="size-3" fill="currentColor" strokeWidth={0} />
+          </a>
+
+          {/* [Modules Todo 2] Icon Github จาก lucide-react */}
+          <a
+            href="https://github.com"
+            aria-label="GitHub"
+            className="flex size-6 items-center justify-center rounded-full bg-stone-700 text-white hover:bg-stone-500"
+          >
+            <Github className="size-3.5" fill="currentColor" strokeWidth={0} />
+          </a>
+
+          {/* [Modules Todo 2] lucide-react ไม่มี Icon ของ Google จึงใช้ตัวอักษร "G" ในวงกลมแทน ให้หน้าตาเหมือน Figma */}
+          <a
+            href="https://www.google.com"
+            aria-label="Google"
+            className="flex size-6 items-center justify-center rounded-full bg-stone-700 text-xs font-bold text-white hover:bg-stone-500"
+          >
+            G
+          </a>
+        </div>
+      </div>
+
+      {/* [Footer] ลิงก์ "Home page" ขีดเส้นใต้ */}
+      <a href="/" className="text-base font-medium text-stone-800 underline hover:text-stone-500">
+        Home page
+      </a>
+    </footer>
   )
 }
