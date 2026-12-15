@@ -9,6 +9,9 @@ import BlogCard from '@/components/BlogCard'
 // [Todo 3] Import ข้อมูลบทความ (Named Export) จาก src/data/blogPosts.js
 import { blogPosts } from '@/data/blogPosts'
 
+// [Rendering List สถานการณ์ที่ 2] Array ของ Category ทั้งหมด สำหรับนำไปวนลูปสร้างปุ่ม Category ด้วย Array.map()
+const categories = ["Highlight", "Cat", "Inspiration", "General"];
+
 // [Scenario 3 Todo 1] Component ArticleSection: ส่วนค้นหาบทความ (ทำเฉพาะ UI ยังไม่มี Logic การค้นหา)
 function ArticleSection() {
   return (
@@ -24,30 +27,24 @@ function ArticleSection() {
       <div className="mt-8 flex flex-col gap-4 bg-[#EFEEEB] px-4 py-4 md:flex-row md:items-center md:justify-between md:rounded-2xl md:px-6">
         {/* [ArticleSection] ปุ่ม Category แบบ Tab (แสดงเฉพาะจอ md ขึ้นไป) ปุ่ม Highlight เป็นปุ่มที่ถูกเลือก */}
         <div className="hidden items-center gap-2 md:flex">
-          <button
-            type="button"
-            className="rounded-lg bg-[#DAD6D1] px-5 py-3 text-base font-medium text-stone-800"
-          >
-            Highlight
-          </button>
-          <button
-            type="button"
-            className="rounded-lg px-5 py-3 text-base font-medium text-stone-500 hover:bg-[#DAD6D1]"
-          >
-            Cat
-          </button>
-          <button
-            type="button"
-            className="rounded-lg px-5 py-3 text-base font-medium text-stone-500 hover:bg-[#DAD6D1]"
-          >
-            Inspiration
-          </button>
-          <button
-            type="button"
-            className="rounded-lg px-5 py-3 text-base font-medium text-stone-500 hover:bg-[#DAD6D1]"
-          >
-            General
-          </button>
+          {/* [Rendering List สถานการณ์ที่ 2 Todo 1] ใช้ Array.map() วนลูป categories สร้าง button 1 ปุ่มต่อ 1 Category
+              แทนการเขียน button ซ้ำทีละปุ่ม (หลัก DRY)
+              ใช้ชื่อ Category เป็น key เพราะไม่ซ้ำกัน */}
+          {categories.map((category) => (
+            <button
+              key={category}
+              type="button"
+              // [Rendering List สถานการณ์ที่ 2 Todo 1] ปุ่ม Highlight เป็นปุ่มที่ถูกเลือก (พื้นหลังสีเข้ม) ปุ่มอื่นเป็นสีปกติ
+              className={
+                category === "Highlight"
+                  ? "rounded-lg bg-[#DAD6D1] px-5 py-3 text-base font-medium text-stone-800"
+                  : "rounded-lg px-5 py-3 text-base font-medium text-stone-500 hover:bg-[#DAD6D1]"
+              }
+            >
+              {/* [Rendering List สถานการณ์ที่ 2 Todo 1] แสดงชื่อ Category จาก Array */}
+              {category}
+            </button>
+          ))}
         </div>
 
         {/* [ArticleSection] ช่องค้นหา (Input ของ shadcn/ui) และ Icon Search ด้านขวา
