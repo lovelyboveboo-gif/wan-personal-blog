@@ -62,15 +62,21 @@ function ArticleSection() {
         {/* [ArticleSection] เลือก Category ด้วย Select ของ shadcn/ui (แสดงเฉพาะจอ Mobile) */}
         <div className="flex flex-col gap-1 md:hidden">
           <p className="text-base font-medium text-stone-500">Category</p>
-          <Select defaultValue="highlight">
+          {/* [Rendering List สถานการณ์ที่ 2 Todo 2] ค่าเริ่มต้นเป็น "Highlight" ให้ตรงกับ value ของ SelectItem ที่สร้างจาก categories */}
+          <Select defaultValue="Highlight">
             <SelectTrigger className="w-full bg-white px-4 text-base text-stone-500 data-[size=default]:h-12">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="highlight">Highlight</SelectItem>
-              <SelectItem value="cat">Cat</SelectItem>
-              <SelectItem value="inspiration">Inspiration</SelectItem>
-              <SelectItem value="general">General</SelectItem>
+              {/* [Rendering List สถานการณ์ที่ 2 Todo 2] ใช้ Array.map() วนลูป categories สร้าง SelectItem 1 ตัวต่อ 1 Category
+                  แทนการเขียน SelectItem ซ้ำทีละตัว (หลัก DRY)
+                  ใช้ชื่อ Category เป็น key และ value เพราะไม่ซ้ำกัน */}
+              {categories.map((category) => (
+                <SelectItem key={category} value={category}>
+                  {/* [Rendering List สถานการณ์ที่ 2 Todo 2] แสดงชื่อ Category จาก Array */}
+                  {category}
+                </SelectItem>
+              ))}
             </SelectContent>
           </Select>
         </div>
