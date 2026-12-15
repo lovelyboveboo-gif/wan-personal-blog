@@ -9,6 +9,9 @@ import BlogCard from '@/components/BlogCard'
 // [Todo 3] Import ข้อมูลบทความ (Named Export) จาก src/data/blogPosts.js
 import { blogPosts } from '@/data/blogPosts'
 
+// [Rendering List สถานการณ์ที่ 2] Array ของ Category ทั้งหมด สำหรับนำไปวนลูปสร้างปุ่ม Category ด้วย Array.map()
+const categories = ["Highlight", "Cat", "Inspiration", "General"];
+
 // [Scenario 3 Todo 1] Component ArticleSection: ส่วนค้นหาบทความ (ทำเฉพาะ UI ยังไม่มี Logic การค้นหา)
 function ArticleSection() {
   return (
@@ -24,30 +27,24 @@ function ArticleSection() {
       <div className="mt-8 flex flex-col gap-4 bg-[#EFEEEB] px-4 py-4 md:flex-row md:items-center md:justify-between md:rounded-2xl md:px-6">
         {/* [ArticleSection] ปุ่ม Category แบบ Tab (แสดงเฉพาะจอ md ขึ้นไป) ปุ่ม Highlight เป็นปุ่มที่ถูกเลือก */}
         <div className="hidden items-center gap-2 md:flex">
-          <button
-            type="button"
-            className="rounded-lg bg-[#DAD6D1] px-5 py-3 text-base font-medium text-stone-800"
-          >
-            Highlight
-          </button>
-          <button
-            type="button"
-            className="rounded-lg px-5 py-3 text-base font-medium text-stone-500 hover:bg-[#DAD6D1]"
-          >
-            Cat
-          </button>
-          <button
-            type="button"
-            className="rounded-lg px-5 py-3 text-base font-medium text-stone-500 hover:bg-[#DAD6D1]"
-          >
-            Inspiration
-          </button>
-          <button
-            type="button"
-            className="rounded-lg px-5 py-3 text-base font-medium text-stone-500 hover:bg-[#DAD6D1]"
-          >
-            General
-          </button>
+          {/* [Rendering List สถานการณ์ที่ 2 Todo 1] ใช้ Array.map() วนลูป categories สร้าง button 1 ปุ่มต่อ 1 Category
+              แทนการเขียน button ซ้ำทีละปุ่ม (หลัก DRY)
+              ใช้ชื่อ Category เป็น key เพราะไม่ซ้ำกัน */}
+          {categories.map((category) => (
+            <button
+              key={category}
+              type="button"
+              // [Rendering List สถานการณ์ที่ 2 Todo 1] ปุ่ม Highlight เป็นปุ่มที่ถูกเลือก (พื้นหลังสีเข้ม) ปุ่มอื่นเป็นสีปกติ
+              className={
+                category === "Highlight"
+                  ? "rounded-lg bg-[#DAD6D1] px-5 py-3 text-base font-medium text-stone-800"
+                  : "rounded-lg px-5 py-3 text-base font-medium text-stone-500 hover:bg-[#DAD6D1]"
+              }
+            >
+              {/* [Rendering List สถานการณ์ที่ 2 Todo 1] แสดงชื่อ Category จาก Array */}
+              {category}
+            </button>
+          ))}
         </div>
 
         {/* [ArticleSection] ช่องค้นหา (Input ของ shadcn/ui) และ Icon Search ด้านขวา
@@ -65,15 +62,21 @@ function ArticleSection() {
         {/* [ArticleSection] เลือก Category ด้วย Select ของ shadcn/ui (แสดงเฉพาะจอ Mobile) */}
         <div className="flex flex-col gap-1 md:hidden">
           <p className="text-base font-medium text-stone-500">Category</p>
-          <Select defaultValue="highlight">
+          {/* [Rendering List สถานการณ์ที่ 2 Todo 2] ค่าเริ่มต้นเป็น "Highlight" ให้ตรงกับ value ของ SelectItem ที่สร้างจาก categories */}
+          <Select defaultValue="Highlight">
             <SelectTrigger className="w-full bg-white px-4 text-base text-stone-500 data-[size=default]:h-12">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="highlight">Highlight</SelectItem>
-              <SelectItem value="cat">Cat</SelectItem>
-              <SelectItem value="inspiration">Inspiration</SelectItem>
-              <SelectItem value="general">General</SelectItem>
+              {/* [Rendering List สถานการณ์ที่ 2 Todo 2] ใช้ Array.map() วนลูป categories สร้าง SelectItem 1 ตัวต่อ 1 Category
+                  แทนการเขียน SelectItem ซ้ำทีละตัว (หลัก DRY)
+                  ใช้ชื่อ Category เป็น key และ value เพราะไม่ซ้ำกัน */}
+              {categories.map((category) => (
+                <SelectItem key={category} value={category}>
+                  {/* [Rendering List สถานการณ์ที่ 2 Todo 2] แสดงชื่อ Category จาก Array */}
+                  {category}
+                </SelectItem>
+              ))}
             </SelectContent>
           </Select>
         </div>
@@ -82,9 +85,12 @@ function ArticleSection() {
       {/* [Todo 3] แสดงบทความทั้งหมดด้วย CSS Grid
           [Responsive] Mobile: 1 Column (grid-cols-1) และระยะขอบซ้ายขวา 16px / จอ md ขึ้นไป: 2 Column (md:grid-cols-2) */}
       <div className="mt-8 grid grid-cols-1 gap-x-5 gap-y-12 px-4 md:grid-cols-2 md:px-0">
-        {/* [Todo 3] วนลูปข้อมูล blogPosts ด้วย map แล้วส่งข้อมูลแต่ละบทความเข้า Prop ของ BlogCard
-            ใช้ id ของบทความเป็น key */}
+        {/* [Rendering List] ใช้ Array.map() วนลูปข้อมูล blogPosts (Array ของ Object)
+            แล้วสร้าง BlogCard 1 ตัวต่อ 1 บทความ แทนการเขียน BlogCard ซ้ำทีละตัว (หลัก DRY)
+            ถ้าต้องการแก้การแสดงผล แก้ที่จุดนี้จุดเดียวก็มีผลกับทุก Card
+            [Rendering List] ใส่ key เป็น id ของบทความ (ไม่ซ้ำกัน) เพื่อให้ React ระบุแต่ละรายการได้ถูกต้องเวลา Re-render */}
         {blogPosts.map((post) => (
+          // [Rendering List] ส่งข้อมูลของแต่ละบทความ (post) เข้า Prop ของ BlogCard
           <BlogCard
             key={post.id}
             image={post.image}
