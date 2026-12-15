@@ -1,3 +1,5 @@
+// [useState Step 1] Import useState จาก React เพื่อเก็บ State ของ Category ที่ถูกเลือก
+import { useState } from 'react'
 // [Scenario 3 Todo 1] Import Icon Search จาก lucide-react สำหรับแสดงในช่องค้นหา
 import { Search } from 'lucide-react'
 // [Scenario 3 Todo 1] Import Component Input จาก shadcn/ui สำหรับช่องค้นหา
@@ -14,6 +16,9 @@ const categories = ["Highlight", "Cat", "Inspiration", "General"];
 
 // [Scenario 3 Todo 1] Component ArticleSection: ส่วนค้นหาบทความ (ทำเฉพาะ UI ยังไม่มี Logic การค้นหา)
 function ArticleSection() {
+  // [useState Step 1] สร้าง State เก็บ Category ที่ถูกเลือก ค่าเริ่มต้นเป็น "Highlight" (เปิดเว็บมาจะเลือก Highlight ไว้)
+  const [category, setCategory] = useState("Highlight");
+
   return (
     // [Figma] พื้นหลังสีอ่อน
     // [Responsive] Mobile: ไม่มีระยะขอบซ้ายขวา / จอ md ขึ้นไป: ระยะขอบซ้ายขวา 120px
@@ -29,20 +34,27 @@ function ArticleSection() {
         <div className="hidden items-center gap-2 md:flex">
           {/* [Rendering List สถานการณ์ที่ 2 Todo 1] ใช้ Array.map() วนลูป categories สร้าง button 1 ปุ่มต่อ 1 Category
               แทนการเขียน button ซ้ำทีละปุ่ม (หลัก DRY)
-              ใช้ชื่อ Category เป็น key เพราะไม่ซ้ำกัน */}
-          {categories.map((category) => (
+              ใช้ชื่อ Category เป็น key เพราะไม่ซ้ำกัน
+              [useState Step 2] ตั้งชื่อตัวแปรในลูปเป็น item เพื่อไม่ให้ชนกับ State category */}
+          {categories.map((item) => (
             <button
-              key={category}
+              key={item}
               type="button"
-              // [Rendering List สถานการณ์ที่ 2 Todo 1] ปุ่ม Highlight เป็นปุ่มที่ถูกเลือก (พื้นหลังสีเข้ม) ปุ่มอื่นเป็นสีปกติ
+              // [useState Step 2] เปลี่ยนสีปุ่มตามสถานะ
+              // - ปุ่มที่ถูกเลือก: พื้นหลังสี #DAD6D1 (เข้มกว่าพื้นหลังแถบ #EFEEEB)
+              // - ปุ่มที่ไม่ถูกเลือก: เมื่อ Hover พื้นหลังเป็นสี stone-50 (อ่อนกว่าพื้นหลังแถบ #EFEEEB)
               className={
-                category === "Highlight"
+                category === item
                   ? "rounded-lg bg-[#DAD6D1] px-5 py-3 text-base font-medium text-stone-800"
-                  : "rounded-lg px-5 py-3 text-base font-medium text-stone-500 hover:bg-[#DAD6D1]"
+                  : "cursor-pointer rounded-lg px-5 py-3 text-base font-medium text-stone-500 hover:bg-stone-50"
               }
+              // [useState Step 2] ปิดการคลิกปุ่มของ Category ที่ถูกเลือกอยู่ด้วย HTML Attribute disabled
+              disabled={category === item}
+              // [useState Step 2] คลิกแล้วอัปเดต State เป็น Category ของปุ่มนั้น
+              onClick={() => setCategory(item)}
             >
               {/* [Rendering List สถานการณ์ที่ 2 Todo 1] แสดงชื่อ Category จาก Array */}
-              {category}
+              {item}
             </button>
           ))}
         </div>
