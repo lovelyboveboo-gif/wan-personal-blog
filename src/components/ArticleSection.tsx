@@ -1,0 +1,82 @@
+// [Scenario 3 Todo 1] Import Icon Search จาก lucide-react สำหรับแสดงในช่องค้นหา
+import { Search } from 'lucide-react'
+// [Scenario 3 Todo 1] Import Component Input จาก shadcn/ui สำหรับช่องค้นหา
+import { Input } from '@/components/ui/input'
+// [Scenario 3 Todo 1] Import Component Select จาก shadcn/ui สำหรับเลือก Category บนจอ Mobile
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
+
+// [Scenario 3 Todo 1] Component ArticleSection: ส่วนค้นหาบทความ (ทำเฉพาะ UI ยังไม่มี Logic การค้นหา)
+function ArticleSection() {
+  return (
+    // [Figma] พื้นหลังสีอ่อน
+    // [Responsive] Mobile: ไม่มีระยะขอบซ้ายขวา / จอ md ขึ้นไป: ระยะขอบซ้ายขวา 120px
+    <section className="bg-stone-50 pt-12 pb-10 md:px-[120px]">
+      {/* [ArticleSection] หัวข้อ "Latest articles"
+          [Responsive] Mobile: ระยะขอบซ้ายขวา 16px (px-4) / จอ md ขึ้นไป: ไม่มี (ใช้ของ section) */}
+      <h2 className="px-4 text-xl font-bold text-stone-800 md:px-0">Latest articles</h2>
+
+      {/* [ArticleSection] แถบค้นหาพื้นหลังสี #EFEEEB
+          [Responsive] Mobile: เต็มความกว้าง เรียงแนวตั้ง / จอ md ขึ้นไป: มุมโค้ง เรียงแนวนอน (Category ซ้าย, Search ขวา) */}
+      <div className="mt-8 flex flex-col gap-4 bg-[#EFEEEB] px-4 py-4 md:flex-row md:items-center md:justify-between md:rounded-2xl md:px-6">
+        {/* [ArticleSection] ปุ่ม Category แบบ Tab (แสดงเฉพาะจอ md ขึ้นไป) ปุ่ม Highlight เป็นปุ่มที่ถูกเลือก */}
+        <div className="hidden items-center gap-2 md:flex">
+          <button
+            type="button"
+            className="rounded-lg bg-[#DAD6D1] px-5 py-3 text-base font-medium text-stone-800"
+          >
+            Highlight
+          </button>
+          <button
+            type="button"
+            className="rounded-lg px-5 py-3 text-base font-medium text-stone-500 hover:bg-[#DAD6D1]"
+          >
+            Cat
+          </button>
+          <button
+            type="button"
+            className="rounded-lg px-5 py-3 text-base font-medium text-stone-500 hover:bg-[#DAD6D1]"
+          >
+            Inspiration
+          </button>
+          <button
+            type="button"
+            className="rounded-lg px-5 py-3 text-base font-medium text-stone-500 hover:bg-[#DAD6D1]"
+          >
+            General
+          </button>
+        </div>
+
+        {/* [ArticleSection] ช่องค้นหา (Input ของ shadcn/ui) และ Icon Search ด้านขวา
+            [Responsive] Mobile: กว้างเต็ม / จอ md ขึ้นไป: กว้าง 360px
+            ลำดับ: Mobile อยู่บนสุด (order-first) / จอ md ขึ้นไป: อยู่ด้านขวา (md:order-last) */}
+        <div className="relative order-first w-full md:order-last md:w-[360px]">
+          <Input
+            type="text"
+            placeholder="Search"
+            className="h-12 rounded-lg bg-white py-3 pr-12 pl-4 text-base md:text-base"
+          />
+          <Search className="pointer-events-none absolute top-1/2 right-4 size-5 -translate-y-1/2 text-stone-500" />
+        </div>
+
+        {/* [ArticleSection] เลือก Category ด้วย Select ของ shadcn/ui (แสดงเฉพาะจอ Mobile) */}
+        <div className="flex flex-col gap-1 md:hidden">
+          <p className="text-base font-medium text-stone-500">Category</p>
+          <Select defaultValue="highlight">
+            <SelectTrigger className="w-full bg-white px-4 text-base text-stone-500 data-[size=default]:h-12">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="highlight">Highlight</SelectItem>
+              <SelectItem value="cat">Cat</SelectItem>
+              <SelectItem value="inspiration">Inspiration</SelectItem>
+              <SelectItem value="general">General</SelectItem>
+            </SelectContent>
+          </Select>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+// [Scenario 3 Todo 1] Export ArticleSection แบบ Default Export
+export default ArticleSection
