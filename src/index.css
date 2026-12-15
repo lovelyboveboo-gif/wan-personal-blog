@@ -1,1 +1,6 @@
 @import "tailwindcss";
+
+/* [Figma] ตั้งค่า Poppins เป็นฟอนต์หลัก (font-sans) ของ Tailwind */
+@theme {
+  --font-sans: "Poppins", sans-serif;
+}
