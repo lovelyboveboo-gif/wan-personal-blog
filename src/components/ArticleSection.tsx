@@ -82,9 +82,12 @@ function ArticleSection() {
       {/* [Todo 3] แสดงบทความทั้งหมดด้วย CSS Grid
           [Responsive] Mobile: 1 Column (grid-cols-1) และระยะขอบซ้ายขวา 16px / จอ md ขึ้นไป: 2 Column (md:grid-cols-2) */}
       <div className="mt-8 grid grid-cols-1 gap-x-5 gap-y-12 px-4 md:grid-cols-2 md:px-0">
-        {/* [Todo 3] วนลูปข้อมูล blogPosts ด้วย map แล้วส่งข้อมูลแต่ละบทความเข้า Prop ของ BlogCard
-            ใช้ id ของบทความเป็น key */}
+        {/* [Rendering List] ใช้ Array.map() วนลูปข้อมูล blogPosts (Array ของ Object)
+            แล้วสร้าง BlogCard 1 ตัวต่อ 1 บทความ แทนการเขียน BlogCard ซ้ำทีละตัว (หลัก DRY)
+            ถ้าต้องการแก้การแสดงผล แก้ที่จุดนี้จุดเดียวก็มีผลกับทุก Card
+            [Rendering List] ใส่ key เป็น id ของบทความ (ไม่ซ้ำกัน) เพื่อให้ React ระบุแต่ละรายการได้ถูกต้องเวลา Re-render */}
         {blogPosts.map((post) => (
+          // [Rendering List] ส่งข้อมูลของแต่ละบทความ (post) เข้า Prop ของ BlogCard
           <BlogCard
             key={post.id}
             image={post.image}
