@@ -1,7 +1,5 @@
-// [Todo 1] import Component NavBar
-import NavBar from './components/NavBar'
-// [Todo 2] import Component HeroSection
-import HeroSection from './components/HeroSection'
+// [Modules Todo 1] Import NavBar และ HeroSection จากไฟล์ components/WebSection.tsx แบบ Named Import
+import { NavBar, HeroSection } from './components/WebSection'
 
 function App() {
   return (
