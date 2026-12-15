@@ -4,6 +4,10 @@ import { Search } from 'lucide-react'
 import { Input } from '@/components/ui/input'
 // [Scenario 3 Todo 1] Import Component Select จาก shadcn/ui สำหรับเลือก Category บนจอ Mobile
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
+// [Todo 3] Import Component BlogCard สำหรับแสดง Card ของบทความ
+import BlogCard from '@/components/BlogCard'
+// [Todo 3] Import ข้อมูลบทความ (Named Export) จาก src/data/blogPosts.js
+import { blogPosts } from '@/data/blogPosts'
 
 // [Scenario 3 Todo 1] Component ArticleSection: ส่วนค้นหาบทความ (ทำเฉพาะ UI ยังไม่มี Logic การค้นหา)
 function ArticleSection() {
@@ -73,6 +77,26 @@ function ArticleSection() {
             </SelectContent>
           </Select>
         </div>
+      </div>
+
+      {/* [Todo 3] แสดงบทความทั้งหมดด้วย CSS Grid
+          [Responsive] Mobile: 1 Column (grid-cols-1) และระยะขอบซ้ายขวา 16px / จอ md ขึ้นไป: 2 Column (md:grid-cols-2) */}
+      <div className="mt-8 grid grid-cols-1 gap-x-5 gap-y-12 px-4 md:grid-cols-2 md:px-0">
+        {/* [Todo 3] วนลูปข้อมูล blogPosts ด้วย map แล้วส่งข้อมูลแต่ละบทความเข้า Prop ของ BlogCard
+            ใช้ id ของบทความเป็น key */}
+        {blogPosts.map((post) => (
+          <BlogCard
+            key={post.id}
+            image={post.image}
+            category={post.category}
+            title={post.title}
+            description={post.description}
+            author={post.author}
+            date={post.date}
+            // [แก้รูปแมว] ส่งตำแหน่งรูปจากข้อมูลบทความ (มีเฉพาะบางบทความ)
+            imagePosition={post.imagePosition}
+          />
+        ))}
       </div>
     </section>
   )
