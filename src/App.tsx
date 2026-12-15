@@ -10,9 +10,6 @@ function App() {
       <NavBar />
       {/* [Todo 2] Render HeroSection ใน Component App */}
       <HeroSection />
-      <section>
-        <h1>My First React App on Vite</h1>
-      </section>
     </>
   )
 }
