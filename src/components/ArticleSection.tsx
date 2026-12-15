@@ -93,6 +93,8 @@ function ArticleSection() {
             description={post.description}
             author={post.author}
             date={post.date}
+            // [แก้รูปแมว] ส่งตำแหน่งรูปจากข้อมูลบทความ (มีเฉพาะบางบทความ)
+            imagePosition={post.imagePosition}
           />
         ))}
       </div>

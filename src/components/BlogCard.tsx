@@ -6,15 +6,18 @@ type BlogCardProps = {
   description: string // คำอธิบายใต้ชื่อบทความ
   author: string // ชื่อคนเขียน
   date: string // วันที่ Publish บทความ
+  // [แก้รูปแมว] ตำแหน่งที่รูปยึดไว้เวลาถูกครอป (ไม่ใส่ = ตรงกลาง) เช่น "bottom" ให้รูปชิดขอบล่างทุกขนาดจอ
+  imagePosition?: string
 }
 
 // [Todo 1] ปรับ BlogCard ให้รับ Prop (image, category, title, description, author, date) แทนค่าที่ Hardcode ไว้
-function BlogCard({ image, category, title, description, author, date }: BlogCardProps) {
+function BlogCard({ image, category, title, description, author, date, imagePosition = 'center' }: BlogCardProps) {
   return (
     <div className="flex flex-col gap-4">
       <a href="#" className="relative h-[212px] sm:h-[360px]">
         {/* [Todo 1] ใช้ Prop image เป็น src และ Prop title เป็น alt ของรูปภาพ */}
-        <img className="w-full h-full object-cover rounded-md" src={image} alt={title} />
+        {/* [แก้รูปแมว] ถ้า imagePosition เป็น bottom ใช้ object-bottom ให้ส่วนล่างของรูป (หน้าแมว) แสดงเสมอแม้จอจะแคบหรือกว้าง */}
+        <img className={`w-full h-full object-cover rounded-md ${imagePosition === 'bottom' ? 'object-bottom' : 'object-center'}`} src={image} alt={title} />
       </a>
       <div className="flex flex-col">
         <div className="flex">

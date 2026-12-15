@@ -47,6 +47,8 @@ export const blogPosts = [
     id: 4,
     image:
       "https://res.cloudinary.com/dcbpjtd1r/image/upload/v1728449771/my-blog-post/e0haxst38li4g8i0vpsr.jpg",
+    // [แก้รูปแมว] รูปนี้หน้าแมวอยู่ชิดขอบล่าง จึงให้รูปยึดด้านล่าง เพื่อให้เห็นหน้าแมวทุกขนาดจอ
+    imagePosition: "bottom",
     category: "General",
     title: "The Future of Work: Adapting to a Digital-First Economy",
     description:
