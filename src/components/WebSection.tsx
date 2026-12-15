@@ -2,7 +2,15 @@
 // เพื่อให้ไฟล์ App.tsx สั้นลง อ่านและแก้ไขง่ายขึ้น
 
 // [Modules Todo 2] Import Icon Linkedin และ Github จาก NPM Package lucide-react แบบ Named Import
-import { Linkedin, Github } from 'lucide-react'
+// [Bonus] เพิ่ม Icon Menu (Hamburger) สำหรับปุ่มเปิด Dropdown บน NavBar จอ Mobile
+import { Linkedin, Github, Menu } from 'lucide-react'
+// [Bonus] Import Component DropdownMenu จาก shadcn/ui สำหรับเมนู Log in / Sign up บนจอ Mobile
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu'
 
 // [Modules Todo 1] ย้าย NavBar มาไว้ในไฟล์ WebSection.tsx และใช้ Named Export (export function)
 // [Todo 1] Component NavBar ตาม Figma: โลโก้ "hh." ด้านซ้าย และปุ่ม Log in / Sign up ด้านขวา
@@ -16,8 +24,9 @@ export function NavBar() {
         hh<span className="text-green-500">.</span>
       </a>
 
-      {/* [NavBar] ปุ่ม Log in (ขอบ) และ Sign up (พื้นสีเข้ม) */}
-      <div className="flex items-center gap-2">
+      {/* [NavBar] ปุ่ม Log in (ขอบ) และ Sign up (พื้นสีเข้ม)
+          [Bonus] แสดงเฉพาะจอ md ขึ้นไป (hidden md:flex) บน Mobile ใช้ Dropdown แทน */}
+      <div className="hidden items-center gap-2 md:flex">
         <button
           type="button"
           className="rounded-full border border-stone-400 bg-white px-6 py-2 text-sm font-medium text-stone-800 hover:bg-stone-100 md:px-8"
@@ -31,6 +40,45 @@ export function NavBar() {
           Sign up
         </button>
       </div>
+
+      {/* [Bonus] Dropdown Menu ของ shadcn/ui (แสดงเฉพาะจอ Mobile: md:hidden) */}
+      <DropdownMenu>
+        {/* [Bonus] ปุ่ม Hamburger สำหรับเปิด/ปิดเมนู (asChild ให้ใช้ button ของเราเป็น Trigger) */}
+        <DropdownMenuTrigger asChild>
+          <button type="button" aria-label="Open menu" className="text-stone-800 md:hidden">
+            <Menu className="size-6" />
+          </button>
+        </DropdownMenuTrigger>
+
+        {/* [Bonus] เนื้อหาเมนู: กว้างเต็มจอ (w-screen) อยู่ใต้ NavBar มีเงาด้านล่าง
+            align="end" + alignOffset={-16} ให้ชิดขอบขวาของจอ (ชดเชย px-4 ของ nav)
+            sideOffset={12} ให้เมนูเริ่มต่อจากเส้นขอบล่างของ NavBar (ชดเชย py-3 ของ nav) */}
+        <DropdownMenuContent
+          align="end"
+          alignOffset={-16}
+          sideOffset={12}
+          className="flex w-screen flex-col gap-6 rounded-none bg-white px-6 py-10 shadow-lg ring-0 md:hidden"
+        >
+          {/* [Bonus] ปุ่ม Log in (ขอบเข้ม พื้นขาว) เต็มความกว้าง */}
+          <DropdownMenuItem asChild>
+            <button
+              type="button"
+              className="w-full cursor-pointer justify-center rounded-full border border-stone-800 bg-white py-3 text-base font-medium text-stone-800 focus:bg-stone-100"
+            >
+              Log in
+            </button>
+          </DropdownMenuItem>
+          {/* [Bonus] ปุ่ม Sign up (พื้นสีเข้ม ตัวอักษรขาว) เต็มความกว้าง */}
+          <DropdownMenuItem asChild>
+            <button
+              type="button"
+              className="w-full cursor-pointer justify-center rounded-full bg-stone-800 py-3 text-base font-medium text-white focus:bg-stone-700 focus:text-white"
+            >
+              Sign up
+            </button>
+          </DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
     </nav>
   )
 }
