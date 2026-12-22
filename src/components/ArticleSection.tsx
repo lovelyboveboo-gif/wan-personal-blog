@@ -3,11 +3,10 @@
 import { useEffect, useState } from 'react'
 // [API Req 1] Import Axios สำหรับส่ง Request ไปยัง API Server
 import axios from 'axios'
-// [Scenario 3 Todo 1] Import Icon Search จาก lucide-react สำหรับแสดงในช่องค้นหา
 // [API Challenge 2] Import Icon LoaderCircle จาก lucide-react สำหรับแสดงวงกลมหมุนระหว่างโหลด
-import { LoaderCircle, Search } from 'lucide-react'
-// [Scenario 3 Todo 1] Import Component Input จาก shadcn/ui สำหรับช่องค้นหา
-import { Input } from '@/components/ui/input'
+import { LoaderCircle } from 'lucide-react'
+// [Req 2 Search] Import ช่องค้นหาบทความ
+import ArticleSearch from '@/components/ArticleSearch'
 // [Scenario 3 Todo 1] Import Component Select จาก shadcn/ui สำหรับเลือก Category บนจอ Mobile
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 // [Todo 3] Import Component BlogCard สำหรับแสดง Card ของบทความ
@@ -41,7 +40,7 @@ type PostsResponse = {
 // [Rendering List สถานการณ์ที่ 2] Array ของ Category ทั้งหมด สำหรับนำไปวนลูปสร้างปุ่ม Category ด้วย Array.map()
 const categories = ["Highlight", "Cat", "Inspiration", "General"];
 
-// [Scenario 3 Todo 1] Component ArticleSection: ส่วนค้นหาบทความ (ทำเฉพาะ UI ยังไม่มี Logic การค้นหา)
+// [Scenario 3 Todo 1] Component ArticleSection: ส่วนค้นหาและแสดงรายการบทความ
 function ArticleSection() {
   // [useState Step 1] สร้าง State เก็บ Category ที่ถูกเลือก ค่าเริ่มต้นเป็น "Highlight" (เปิดเว็บมาจะเลือก Highlight ไว้)
   const [category, setCategory] = useState("Highlight");
@@ -155,17 +154,8 @@ function ArticleSection() {
           ))}
         </div>
 
-        {/* [ArticleSection] ช่องค้นหา (Input ของ shadcn/ui) และ Icon Search ด้านขวา
-            [Responsive] Mobile: กว้างเต็ม / จอ md ขึ้นไป: กว้าง 360px
-            ลำดับ: Mobile อยู่บนสุด (order-first) / จอ md ขึ้นไป: อยู่ด้านขวา (md:order-last) */}
-        <div className="relative order-first w-full md:order-last md:w-[360px]">
-          <Input
-            type="text"
-            placeholder="Search"
-            className="h-12 rounded-lg bg-white py-3 pr-12 pl-4 text-base md:text-base"
-          />
-          <Search className="pointer-events-none absolute top-1/2 right-4 size-5 -translate-y-1/2 text-stone-500" />
-        </div>
+        {/* [Req 2 Search] ช่องค้นหาพร้อมรายการผลการค้นหา (ย้าย Input เดิมไปไว้ใน ArticleSearch.tsx) */}
+        <ArticleSearch />
 
         {/* [ArticleSection] เลือก Category ด้วย Select ของ shadcn/ui (แสดงเฉพาะจอ Mobile) */}
         <div className="flex flex-col gap-1 md:hidden">

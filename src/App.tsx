@@ -12,6 +12,8 @@ import { Routes, Route } from 'react-router-dom'
 import ViewPostPage from './pages/ViewPostPage'
 // [Not Found] Import หน้าที่แสดงเมื่อไม่พบ URL
 import NotFoundPage from './pages/NotFoundPage'
+// [Req 1 Copy] Import Toaster สำหรับแสดง Sonner
+import { Toaster } from './components/ui/sonner'
 
 // [Router] รวม HeroSection และ ArticleSection เดิมเป็นหน้า Landing Page
 function LandingPage() {
@@ -44,6 +46,8 @@ function App() {
       </main>
       {/* [Modules Todo 2] Render Footer ใน Component App (แสดงทุกหน้า) */}
       <Footer />
+      {/* [Req 1 Copy] จุดแสดง Sonner มุมขวาล่างของจอ วางไว้ที่ App เพื่อให้ทุกหน้าเรียกใช้ได้ */}
+      <Toaster position="bottom-right" />
     </div>
   )
 }

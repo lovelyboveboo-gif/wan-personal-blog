@@ -1,7 +1,10 @@
 // [View Post Req 2] Import useState สำหรับเก็บสถานะเปิด/ปิดของ Dialog
 import { useState } from 'react'
 // [View Post Req 2] Import Icon ของปุ่มไลก์ คัดลอกลิงก์ และแชร์ จาก lucide-react
-import { Copy, Facebook, Linkedin, SmilePlus, Twitter } from 'lucide-react'
+// [Req 1 Copy] เพิ่ม Icon X สำหรับปุ่มปิด Sonner
+import { Copy, Facebook, Linkedin, SmilePlus, Twitter, X } from 'lucide-react'
+// [Req 1 Copy] Import toast สำหรับสั่งให้ Sonner แสดงขึ้นมา
+import { toast } from 'sonner'
 // [View Post Req 2] Import Textarea จาก shadcn/ui สำหรับช่องแสดงความคิดเห็น
 import { Textarea } from '@/components/ui/textarea'
 // [View Post Req 2] Import Dialog แจ้งให้ Login
@@ -25,16 +28,30 @@ function PostInteractions({ likes }: PostInteractionsProps) {
   const encodedUrl = encodeURIComponent(postUrl)
 
   // Array ของช่องทางแชร์ สำหรับวนลูปสร้างลิงก์ด้วย map()
+  // [Req 1 Share] เปลี่ยน URL ของ Facebook และ Twitter ให้ตรงกับที่โจทย์กำหนด
   const shareLinks = [
-    { name: 'Facebook', Icon: Facebook, href: `https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}` },
+    { name: 'Facebook', Icon: Facebook, href: `https://www.facebook.com/share.php?u=${encodedUrl}` },
     { name: 'LinkedIn', Icon: Linkedin, href: `https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}` },
-    { name: 'Twitter', Icon: Twitter, href: `https://twitter.com/intent/tweet?url=${encodedUrl}` },
+    { name: 'Twitter', Icon: Twitter, href: `https://www.twitter.com/share?&url=${encodedUrl}` },
   ]
 
   // คัดลอก URL ของบทความลง Clipboard ด้วย Clipboard API ของ Browser
   const handleCopy = async () => {
     try {
       await navigator.clipboard.writeText(postUrl)
+      // [Req 1 Copy] คัดลอกสำเร็จแล้วแสดง Sonner / toast.custom() ใช้ JSX ออกแบบหน้าตาเองได้ และส่ง id มาให้ใช้ตอนปิด
+      toast.custom((id) => (
+        <div className="flex w-full items-start justify-between gap-2 rounded-lg bg-[#5DC269] p-4 font-sans text-white sm:w-[356px]">
+          <div>
+            <p className="text-base font-bold">Copied!</p>
+            <p className="mt-1 text-xs">This article has been copied to your clipboard.</p>
+          </div>
+          {/* [Req 1 Copy] ปุ่มกากบาท กดแล้วปิด Sonner อันนี้ด้วย toast.dismiss(id) */}
+          <button type="button" aria-label="Close" onClick={() => toast.dismiss(id)} className="cursor-pointer">
+            <X className="size-5" />
+          </button>
+        </div>
+      ))
     } catch (error) {
       console.error('Error copying link:', error)
     }
