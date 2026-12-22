@@ -1,5 +1,11 @@
+// [View Post Req 1] Import Link จาก react-router-dom สำหรับเปลี่ยนหน้าโดยไม่ต้องโหลดเว็บใหม่
+import { Link } from 'react-router-dom'
+// [View Post Req 1] Import formatDate ที่ย้ายไปไว้ใน src/lib/formatDate.ts
+import { formatDate } from '@/lib/formatDate'
+
 // [Todo 1] กำหนด Type ของ Prop ที่ BlogCard รับเข้ามา
 type BlogCardProps = {
+  id: number // [View Post Req 1] id ของบทความ ใช้สร้าง URL /post/:postId
   image: string // url ของรูปภาพบทความ
   category: string // Category ของบทความ
   title: string // ชื่อบทความ
@@ -10,38 +16,28 @@ type BlogCardProps = {
   imagePosition?: string
 }
 
-// [API Req 1] แปลงวันที่จาก ISO 8601 ("2024-09-11T00:00:00.000Z") เป็น "11 September 2024"
-// - "en-GB" เรียงแบบ วัน เดือน ปี
-// - timeZone: "UTC" ใช้เวลาเดียวกับข้อมูลจาก API วันที่จึงไม่คลาดเคลื่อนตาม Timezone ของผู้ใช้
-function formatDate(isoDate: string) {
-  return new Date(isoDate).toLocaleDateString("en-GB", {
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-    timeZone: "UTC",
-  })
-}
-
 // [Todo 1] ปรับ BlogCard ให้รับ Prop (image, category, title, description, author, date) แทนค่าที่ Hardcode ไว้
-function BlogCard({ image, category, title, description, author, date, imagePosition = 'center' }: BlogCardProps) {
+function BlogCard({ id, image, category, title, description, author, date, imagePosition = 'center' }: BlogCardProps) {
   return (
     <div className="flex flex-col gap-4">
-      <a href="#" className="relative h-[212px] sm:h-[360px]">
+      {/* [View Post Req 1] เปลี่ยน <a href="#"> เป็น <Link> กดรูปภาพแล้วไปหน้า /post/:postId ของบทความนั้น */}
+      <Link to={`/post/${id}`} className="relative h-[212px] sm:h-[360px]">
         {/* [Todo 1] ใช้ Prop image เป็น src และ Prop title เป็น alt ของรูปภาพ */}
         {/* [แก้รูปแมว] ถ้า imagePosition เป็น bottom ใช้ object-bottom ให้ส่วนล่างของรูป (หน้าแมว) แสดงเสมอแม้จอจะแคบหรือกว้าง */}
         <img className={`w-full h-full object-cover rounded-md ${imagePosition === 'bottom' ? 'object-bottom' : 'object-center'}`} src={image} alt={title} />
-      </a>
+      </Link>
       <div className="flex flex-col">
         <div className="flex">
           {/* [Todo 1] แสดง Category จาก Prop category */}
           <span className="bg-green-200 rounded-full px-3 py-1 text-sm font-semibold text-green-600 mb-2">{category}</span>
         </div>
-        <a href="#">
+        {/* [View Post Req 1] เปลี่ยน <a href="#"> เป็น <Link> กดชื่อบทความแล้วไปหน้า /post/:postId ของบทความนั้น */}
+        <Link to={`/post/${id}`}>
           {/* [Todo 1] แสดงชื่อบทความจาก Prop title */}
           <h2 className="text-start font-bold text-xl mb-2 line-clamp-2 hover:underline">
             {title}
           </h2>
-        </a>
+        </Link>
         {/* [Todo 1] แสดงคำอธิบายจาก Prop description */}
         <p className="text-muted-foreground text-sm mb-4 flex-grow line-clamp-3">
           {description}
