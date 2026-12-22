@@ -205,6 +205,8 @@ function ArticleSection() {
           // [Rendering List] ส่งข้อมูลของแต่ละบทความ (post) เข้า Prop ของ BlogCard
           <BlogCard
             key={post.id}
+            // [View Post Req 1] ส่ง id ให้ BlogCard ใช้สร้างลิงก์ไปหน้า /post/:postId
+            id={post.id}
             image={post.image}
             category={post.category}
             title={post.title}
