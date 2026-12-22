@@ -11,6 +11,8 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
+// [Auth Req 1] Import Link สำหรับเปลี่ยนหน้าโดยไม่โหลดเว็บใหม่
+import { Link } from 'react-router-dom'
 
 // [Modules Todo 1] ย้าย NavBar มาไว้ในไฟล์ WebSection.tsx และใช้ Named Export (export function)
 // [Todo 1] Component NavBar ตาม Figma: โลโก้ "hh." ด้านซ้าย และปุ่ม Log in / Sign up ด้านขวา
@@ -19,26 +21,28 @@ export function NavBar() {
     // [Tailwind] พื้นหลังสีอ่อนและเส้นขอบด้านล่างของ Navigation Bar
     // [Responsive] ระยะขอบซ้ายขวา Mobile: px-4 / จอ md ขึ้นไป: md:px-24
     <nav className="flex items-center justify-between border-b border-stone-200 bg-stone-50 px-4 py-3 md:px-24">
-      {/* [NavBar] โลโก้ "hh." (จุดเป็นสีเขียว) */}
-      <a href="/" className="text-2xl font-medium text-stone-800">
+      {/* [NavBar] โลโก้ "hh." (จุดเป็นสีเขียว)
+          [Auth] เปลี่ยนจาก a เป็น Link เพื่อไม่ให้โหลดเว็บใหม่ ข้อมูลที่เพิ่งสมัครใน State จึงไม่หาย */}
+      <Link to="/" className="text-2xl font-medium text-stone-800">
         hh<span className="text-green-500">.</span>
-      </a>
+      </Link>
 
       {/* [NavBar] ปุ่ม Log in (ขอบ) และ Sign up (พื้นสีเข้ม)
-          [Bonus] แสดงเฉพาะจอ md ขึ้นไป (hidden md:flex) บน Mobile ใช้ Dropdown แทน */}
+          [Bonus] แสดงเฉพาะจอ md ขึ้นไป (hidden md:flex) บน Mobile ใช้ Dropdown แทน
+          [Auth Req 1] เปลี่ยนจาก button เป็น Link: Log in ไป "/login" และ Sign up ไป "/signup" */}
       <div className="hidden items-center gap-2 md:flex">
-        <button
-          type="button"
+        <Link
+          to="/login"
           className="rounded-full border border-stone-400 bg-white px-6 py-2 text-sm font-medium text-stone-800 hover:bg-stone-100 md:px-8"
         >
           Log in
-        </button>
-        <button
-          type="button"
+        </Link>
+        <Link
+          to="/signup"
           className="rounded-full border border-stone-800 bg-stone-800 px-6 py-2 text-sm font-medium text-white hover:bg-stone-700 md:px-8"
         >
           Sign up
-        </button>
+        </Link>
       </div>
 
       {/* [Bonus] Dropdown Menu ของ shadcn/ui (แสดงเฉพาะจอ Mobile: md:hidden) */}
@@ -59,23 +63,25 @@ export function NavBar() {
           sideOffset={12}
           className="flex w-screen flex-col gap-6 rounded-none bg-white px-6 py-10 shadow-lg ring-0 md:hidden"
         >
-          {/* [Bonus] ปุ่ม Log in (ขอบเข้ม พื้นขาว) เต็มความกว้าง */}
+          {/* [Bonus] ปุ่ม Log in (ขอบเข้ม พื้นขาว) เต็มความกว้าง
+              [Auth Req 1] เปลี่ยนจาก button เป็น Link ไปหน้า "/login" */}
           <DropdownMenuItem asChild>
-            <button
-              type="button"
+            <Link
+              to="/login"
               className="w-full cursor-pointer justify-center rounded-full border border-stone-800 bg-white py-3 text-base font-medium text-stone-800 focus:bg-stone-100"
             >
               Log in
-            </button>
+            </Link>
           </DropdownMenuItem>
-          {/* [Bonus] ปุ่ม Sign up (พื้นสีเข้ม ตัวอักษรขาว) เต็มความกว้าง */}
+          {/* [Bonus] ปุ่ม Sign up (พื้นสีเข้ม ตัวอักษรขาว) เต็มความกว้าง
+              [Auth Req 1] เปลี่ยนจาก button เป็น Link ไปหน้า "/signup" */}
           <DropdownMenuItem asChild>
-            <button
-              type="button"
+            <Link
+              to="/signup"
               className="w-full cursor-pointer justify-center rounded-full bg-stone-800 py-3 text-base font-medium text-white focus:bg-stone-700 focus:text-white"
             >
               Sign up
-            </button>
+            </Link>
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
@@ -176,10 +182,11 @@ export function Footer() {
         </div>
       </div>
 
-      {/* [Footer] ลิงก์ "Home page" ขีดเส้นใต้ */}
-      <a href="/" className="text-base font-medium text-stone-800 underline hover:text-stone-500">
+      {/* [Footer] ลิงก์ "Home page" ขีดเส้นใต้
+          [Auth] เปลี่ยนจาก a เป็น Link ด้วยเหตุผลเดียวกับโลโก้บน NavBar */}
+      <Link to="/" className="text-base font-medium text-stone-800 underline hover:text-stone-500">
         Home page
-      </a>
+      </Link>
     </footer>
   )
 }

@@ -18,6 +18,8 @@ const POSTS_API_URL = 'https://blog-post-project-api.vercel.app/posts'
 // [View Post Req 1] รูปโปรไฟล์ผู้เขียน (รูปเดียวกับหน้า Landing Page เพราะ API ไม่ได้ส่งมา)
 const AUTHOR_IMAGE_URL =
   'https://res.cloudinary.com/dcbpjtd1r/image/upload/v1728449784/my-blog-post/xgfy0xnvyemkklcqodkg.jpg'
+// [แก้รูปแมว] ชื่อไฟล์รูปที่หน้าแมวอยู่ชิดขอบล่าง (รูปเดียวกับที่เช็กใน ArticleSection.tsx)
+const BOTTOM_IMAGE_NAME = 'e0haxst38li4g8i0vpsr'
 
 // [View Post Req 1] กำหนด Type ของบทความที่ได้จาก API
 type PostDetail = {
@@ -98,11 +100,13 @@ function ViewPostPage() {
   return (
     // [Responsive] Mobile: รูปเต็มความกว้างจอ / จอ md ขึ้นไป: มีระยะขอบ และกว้างไม่เกิน 1200px
     <article className="mx-auto w-full max-w-[1200px] pb-16 md:px-8 md:pt-12">
-      {/* รูปภาพของบทความ */}
+      {/* รูปภาพของบทความ
+          [แก้รูปแมว] ถ้าเป็นรูปที่หน้าแมวอยู่ชิดขอบล่าง ใช้ object-bottom ให้เห็นหน้าแมวทั้งบนคอมและมือถือ
+          รูปอื่นใช้ object-center (ตรงกลาง) เหมือนเดิม */}
       <img
         src={post.image}
         alt={post.title}
-        className="h-[212px] w-full object-cover md:h-[560px] md:rounded-2xl"
+        className={`h-[212px] w-full object-cover md:h-[560px] md:rounded-2xl ${post.image.includes(BOTTOM_IMAGE_NAME) ? 'object-bottom' : 'object-center'}`}
       />
 
       {/* [Responsive] Mobile: เรียงแนวตั้ง / จอ lg ขึ้นไป: เนื้อหาซ้าย ข้อมูลผู้เขียนขวา */}
