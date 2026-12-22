@@ -8,11 +8,13 @@ type FormFieldProps = ComponentProps<typeof Input> & {
   id: string // ใช้จับคู่ label กับ input
   label: string // ชื่อช่องกรอก
   error?: string // ข้อความแจ้งเตือน (? = ไม่ส่งมาก็ได้)
+  invalid?: boolean // [Login Error] true = ขอบและตัวอักษรเป็นสีแดง โดยไม่มีข้อความใต้ input
 }
 
 // [Auth Req 3, 4] ช่องกรอก 1 ช่อง: label + input + error message ใต้ input ใช้ร่วมกันทั้งหน้า Sign up และ Log in
 // ...props คือ Rest Parameter เก็บ Prop ที่เหลือ (เช่น value, onChange) เพื่อส่งต่อให้ Input
-function FormField({ id, label, error, ...props }: FormFieldProps) {
+// [Login Error] invalid = false คือค่าเริ่มต้น (Default Value) เมื่อไม่ได้ส่ง Prop นี้มา
+function FormField({ id, label, error, invalid = false, ...props }: FormFieldProps) {
   return (
     <div className="flex flex-col gap-1">
       {/* htmlFor ตรงกับ id ของ input ทำให้กดที่ label แล้ว focus ช่องกรอกได้ */}
@@ -20,12 +22,13 @@ function FormField({ id, label, error, ...props }: FormFieldProps) {
         {label}
       </label>
       {/* aria-invalid = true เมื่อมี error ทำให้ Input ของ shadcn/ui เปลี่ยนเป็นขอบแดง
-          aria-describedby เชื่อม input กับข้อความ error ให้โปรแกรมอ่านหน้าจออ่านได้ */}
+          aria-describedby เชื่อม input กับข้อความ error ให้โปรแกรมอ่านหน้าจออ่านได้
+          [Login Error] ถ้า invalid เป็น true ใช้ขอบและตัวอักษรสีแดงตาม Figma และเอาเงารอบขอบออก (ring-0) */}
       <Input
         id={id}
-        aria-invalid={Boolean(error)}
+        aria-invalid={invalid || Boolean(error)}
         aria-describedby={error ? `${id}-error` : undefined}
-        className="h-12 border-stone-300 bg-white px-4 text-base text-stone-800 md:text-base"
+        className={`h-12 bg-white px-4 text-base md:text-base ${invalid ? 'border-[#EB5164] text-[#EB5164] aria-invalid:border-[#EB5164] aria-invalid:ring-0' : 'border-stone-300 text-stone-800'}`}
         {...props}
       />
       {/* Conditional Rendering (&&): แสดงข้อความเฉพาะเมื่อมี error */}
