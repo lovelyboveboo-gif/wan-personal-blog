@@ -13,10 +13,20 @@ import {
 } from '@/components/ui/dropdown-menu'
 // [Auth Req 1] Import Link สำหรับเปลี่ยนหน้าโดยไม่โหลดเว็บใหม่
 import { Link } from 'react-router-dom'
+// [Member Req 4] Import เมนูของผู้ใช้ที่เข้าสู่ระบบแล้ว
+import MemberMenu from '@/components/MemberMenu'
+import type { User } from '@/data/mockUsers'
+
+// [Member Req 4] กำหนด Type ของ Prop ของ NavBar
+type NavBarProps = {
+  user?: User // ผู้ใช้ที่เข้าสู่ระบบอยู่ (undefined = ยังไม่ได้เข้าสู่ระบบ)
+  onLogout: () => void // เรียกเมื่อกด Log out
+}
 
 // [Modules Todo 1] ย้าย NavBar มาไว้ในไฟล์ WebSection.tsx และใช้ Named Export (export function)
 // [Todo 1] Component NavBar ตาม Figma: โลโก้ "hh." ด้านซ้าย และปุ่ม Log in / Sign up ด้านขวา
-export function NavBar() {
+// [Member Req 4] รับ user มาเลือกว่าจะแสดงเมนูของผู้ใช้ หรือปุ่ม Log in / Sign up
+export function NavBar({ user, onLogout }: NavBarProps) {
   return (
     // [Tailwind] พื้นหลังสีอ่อนและเส้นขอบด้านล่างของ Navigation Bar
     // [Responsive] ระยะขอบซ้ายขวา Mobile: px-4 / จอ md ขึ้นไป: md:px-24
@@ -27,64 +37,72 @@ export function NavBar() {
         hh<span className="text-green-500">.</span>
       </Link>
 
-      {/* [NavBar] ปุ่ม Log in (ขอบ) และ Sign up (พื้นสีเข้ม)
-          [Bonus] แสดงเฉพาะจอ md ขึ้นไป (hidden md:flex) บน Mobile ใช้ Dropdown แทน
-          [Auth Req 1] เปลี่ยนจาก button เป็น Link: Log in ไป "/login" และ Sign up ไป "/signup" */}
-      <div className="hidden items-center gap-2 md:flex">
-        <Link
-          to="/login"
-          className="rounded-full border border-stone-400 bg-white px-6 py-2 text-sm font-medium text-stone-800 hover:bg-stone-100 md:px-8"
-        >
-          Log in
-        </Link>
-        <Link
-          to="/signup"
-          className="rounded-full border border-stone-800 bg-stone-800 px-6 py-2 text-sm font-medium text-white hover:bg-stone-700 md:px-8"
-        >
-          Sign up
-        </Link>
-      </div>
-
-      {/* [Bonus] Dropdown Menu ของ shadcn/ui (แสดงเฉพาะจอ Mobile: md:hidden) */}
-      <DropdownMenu>
-        {/* [Bonus] ปุ่ม Hamburger สำหรับเปิด/ปิดเมนู (asChild ให้ใช้ button ของเราเป็น Trigger) */}
-        <DropdownMenuTrigger asChild>
-          <button type="button" aria-label="Open menu" className="text-stone-800 md:hidden">
-            <Menu className="size-6" />
-          </button>
-        </DropdownMenuTrigger>
-
-        {/* [Bonus] เนื้อหาเมนู: กว้างเต็มจอ (w-screen) อยู่ใต้ NavBar มีเงาด้านล่าง
-            align="end" + alignOffset={-16} ให้ชิดขอบขวาของจอ (ชดเชย px-4 ของ nav)
-            sideOffset={12} ให้เมนูเริ่มต่อจากเส้นขอบล่างของ NavBar (ชดเชย py-3 ของ nav) */}
-        <DropdownMenuContent
-          align="end"
-          alignOffset={-16}
-          sideOffset={12}
-          className="flex w-screen flex-col gap-6 rounded-none bg-white px-6 py-10 shadow-lg ring-0 md:hidden"
-        >
-          {/* [Bonus] ปุ่ม Log in (ขอบเข้ม พื้นขาว) เต็มความกว้าง
-              [Auth Req 1] เปลี่ยนจาก button เป็น Link ไปหน้า "/login" */}
-          <DropdownMenuItem asChild>
+      {/* [Member Req 4] Conditional Rendering: เข้าสู่ระบบแล้วแสดงกระดิ่งและเมนูของผู้ใช้
+          ถ้ายังไม่เข้าสู่ระบบ แสดงปุ่ม Log in / Sign up แบบเดิม */}
+      {user ? (
+        <MemberMenu user={user} onLogout={onLogout} />
+      ) : (
+        <>
+          {/* [NavBar] ปุ่ม Log in (ขอบ) และ Sign up (พื้นสีเข้ม)
+              [Bonus] แสดงเฉพาะจอ md ขึ้นไป (hidden md:flex) บน Mobile ใช้ Dropdown แทน
+              [Auth Req 1] เปลี่ยนจาก button เป็น Link: Log in ไป "/login" และ Sign up ไป "/signup" */}
+          <div className="hidden items-center gap-2 md:flex">
             <Link
               to="/login"
-              className="w-full cursor-pointer justify-center rounded-full border border-stone-800 bg-white py-3 text-base font-medium text-stone-800 focus:bg-stone-100"
+              className="rounded-full border border-stone-400 bg-white px-6 py-2 text-sm font-medium text-stone-800 hover:bg-stone-100 md:px-8"
             >
               Log in
             </Link>
-          </DropdownMenuItem>
-          {/* [Bonus] ปุ่ม Sign up (พื้นสีเข้ม ตัวอักษรขาว) เต็มความกว้าง
-              [Auth Req 1] เปลี่ยนจาก button เป็น Link ไปหน้า "/signup" */}
-          <DropdownMenuItem asChild>
             <Link
               to="/signup"
-              className="w-full cursor-pointer justify-center rounded-full bg-stone-800 py-3 text-base font-medium text-white focus:bg-stone-700 focus:text-white"
+              className="rounded-full border border-stone-800 bg-stone-800 px-6 py-2 text-sm font-medium text-white hover:bg-stone-700 md:px-8"
             >
               Sign up
             </Link>
-          </DropdownMenuItem>
-        </DropdownMenuContent>
-      </DropdownMenu>
+          </div>
+
+          {/* [Bonus] Dropdown Menu ของ shadcn/ui (แสดงเฉพาะจอ Mobile: md:hidden) */}
+          <DropdownMenu>
+            {/* [Bonus] ปุ่ม Hamburger สำหรับเปิด/ปิดเมนู (asChild ให้ใช้ button ของเราเป็น Trigger) */}
+            <DropdownMenuTrigger asChild>
+              <button type="button" aria-label="Open menu" className="text-stone-800 md:hidden">
+                <Menu className="size-6" />
+              </button>
+            </DropdownMenuTrigger>
+
+            {/* [Bonus] เนื้อหาเมนู: กว้างเต็มจอ (w-screen) อยู่ใต้ NavBar มีเงาด้านล่าง
+                align="end" + alignOffset={-16} ให้ชิดขอบขวาของจอ (ชดเชย px-4 ของ nav)
+                sideOffset={12} ให้เมนูเริ่มต่อจากเส้นขอบล่างของ NavBar (ชดเชย py-3 ของ nav) */}
+            <DropdownMenuContent
+              align="end"
+              alignOffset={-16}
+              sideOffset={12}
+              className="flex w-screen flex-col gap-6 rounded-none bg-white px-6 py-10 shadow-lg ring-0 md:hidden"
+            >
+              {/* [Bonus] ปุ่ม Log in (ขอบเข้ม พื้นขาว) เต็มความกว้าง
+                  [Auth Req 1] เปลี่ยนจาก button เป็น Link ไปหน้า "/login" */}
+              <DropdownMenuItem asChild>
+                <Link
+                  to="/login"
+                  className="w-full cursor-pointer justify-center rounded-full border border-stone-800 bg-white py-3 text-base font-medium text-stone-800 focus:bg-stone-100"
+                >
+                  Log in
+                </Link>
+              </DropdownMenuItem>
+              {/* [Bonus] ปุ่ม Sign up (พื้นสีเข้ม ตัวอักษรขาว) เต็มความกว้าง
+                  [Auth Req 1] เปลี่ยนจาก button เป็น Link ไปหน้า "/signup" */}
+              <DropdownMenuItem asChild>
+                <Link
+                  to="/signup"
+                  className="w-full cursor-pointer justify-center rounded-full bg-stone-800 py-3 text-base font-medium text-white focus:bg-stone-700 focus:text-white"
+                >
+                  Sign up
+                </Link>
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+        </>
+      )}
     </nav>
   )
 }

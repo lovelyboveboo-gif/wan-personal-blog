@@ -14,6 +14,7 @@ import type { User } from '@/data/mockUsers'
 // [Auth] กำหนด Type ของ Prop ที่รับมาจาก App
 type LoginPageProps = {
   users: User[] // ผู้ใช้ทั้งหมด ใช้ตรวจ email และ password
+  onLogin: (email: string) => void // [Member Req 4] เรียกเมื่อ Log in สำเร็จ เพื่อบอก App ว่าใครเข้าสู่ระบบ
 }
 
 // [Auth Req 4] Pick เลือกเฉพาะ email และ password จาก Type User
@@ -49,7 +50,7 @@ function showLoginErrorToast() {
 }
 
 // [Auth Req 4] หน้า Log in
-function LoginPage({ users }: LoginPageProps) {
+function LoginPage({ users, onLogin }: LoginPageProps) {
   // State เก็บค่าในฟอร์ม
   const [form, setForm] = useState<LoginForm>({ email: '', password: '' })
   // State เก็บข้อความ error ของแต่ละช่อง
@@ -99,6 +100,8 @@ function LoginPage({ users }: LoginPageProps) {
 
     // [Login Error] Log in สำเร็จ ปิดกล่องแจ้งเตือนที่อาจค้างอยู่
     toast.dismiss(LOGIN_ERROR_TOAST_ID)
+    // [Member Req 4] บันทึกผู้ใช้ปัจจุบันที่ App ให้ Navbar แสดงเมนูของผู้ใช้
+    onLogin(user.email)
     // [Auth Req 4] Log in สำเร็จ พาไปหน้า Landing Page
     navigate('/')
   }
