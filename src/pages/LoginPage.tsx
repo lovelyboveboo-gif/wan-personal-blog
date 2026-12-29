@@ -15,6 +15,7 @@ import type { User } from '@/data/mockUsers'
 type LoginPageProps = {
   users: User[] // ผู้ใช้ทั้งหมด ใช้ตรวจ email และ password
   onLogin: (email: string) => void // [Member Req 4] เรียกเมื่อ Log in สำเร็จ เพื่อบอก App ว่าใครเข้าสู่ระบบ
+  isAdmin?: boolean // [Admin] true = แสดงเป็นหน้า Log in ของ Admin panel
 }
 
 // [Auth Req 4] Pick เลือกเฉพาะ email และ password จาก Type User
@@ -50,7 +51,8 @@ function showLoginErrorToast() {
 }
 
 // [Auth Req 4] หน้า Log in
-function LoginPage({ users, onLogin }: LoginPageProps) {
+// [Admin] ใช้ร่วมกับหน้า Log in ของ Admin เพราะฟอร์มและการตรวจข้อมูลเหมือนกัน ต่างกันแค่หัวข้อและหน้าปลายทาง
+function LoginPage({ users, onLogin, isAdmin = false }: LoginPageProps) {
   // State เก็บค่าในฟอร์ม
   const [form, setForm] = useState<LoginForm>({ email: '', password: '' })
   // State เก็บข้อความ error ของแต่ละช่อง
@@ -103,13 +105,19 @@ function LoginPage({ users, onLogin }: LoginPageProps) {
     // [Member Req 4] บันทึกผู้ใช้ปัจจุบันที่ App ให้ Navbar แสดงเมนูของผู้ใช้
     onLogin(user.email)
     // [Auth Req 4] Log in สำเร็จ พาไปหน้า Landing Page
-    navigate('/')
+    // [Admin] ถ้าเป็นหน้า Log in ของ Admin พาไปหน้า Article management
+    navigate(isAdmin ? '/admin/articles' : '/')
   }
 
   return (
-    <section className="flex flex-1 flex-col items-center justify-center px-4 py-10 md:py-16">
+    // [Admin] กล่องของ Admin อยู่ค่อนไปด้านบนของจอตาม Figma
+    <section
+      className={`flex flex-1 flex-col items-center px-4 py-10 ${isAdmin ? 'md:pt-[140px]' : 'justify-center md:py-16'}`}
+    >
       {/* [Responsive] Mobile: เต็มความกว้าง px-4 / จอ md ขึ้นไป: กว้างสุด 798px และ md:px-32 */}
       <div className="w-full max-w-[798px] rounded-2xl bg-[#EFEEEB] px-4 py-10 md:px-32 md:py-14">
+        {/* [Admin] ข้อความสีส้มเหนือหัวข้อ แสดงเฉพาะหน้าของ Admin */}
+        {isAdmin && <p className="mb-3 text-center text-xl font-medium text-orange-300">Admin panel</p>}
         <h1 className="text-center text-4xl font-semibold text-stone-800">Log in</h1>
 
         {/* noValidate ปิดข้อความเตือนของ Browser เพื่อใช้ error message ของเราเอง */}
@@ -148,13 +156,16 @@ function LoginPage({ users, onLogin }: LoginPageProps) {
           </button>
         </form>
 
-        {/* ลิงก์ไปหน้า Sign up สำหรับคนที่ยังไม่มีบัญชี */}
-        <p className="mt-6 text-center text-base font-medium text-stone-500">
-          Don't have any account?{' '}
-          <Link to="/signup" className="font-semibold text-stone-800 underline">
-            Sign up
-          </Link>
-        </p>
+        {/* ลิงก์ไปหน้า Sign up สำหรับคนที่ยังไม่มีบัญชี
+            [Admin] หน้าของ Admin ไม่มีลิงก์นี้ตาม Figma */}
+        {!isAdmin && (
+          <p className="mt-6 text-center text-base font-medium text-stone-500">
+            Don't have any account?{' '}
+            <Link to="/signup" className="font-semibold text-stone-800 underline">
+              Sign up
+            </Link>
+          </p>
+        )}
       </div>
     </section>
   )
