@@ -24,3 +24,35 @@ export const mockNotifications: Notification[] = [
     time: '12 September 2024 at 18:30',
   },
 ]
+
+// [Admin] การแจ้งเตือนใน Navbar เมื่อผู้ดูแลเข้าสู่ระบบ ตาม Figma
+export const mockAdminMenuNotifications: Notification[] = [
+  { id: 1, name: 'Jacob Lash', message: 'Commented on your article.', time: '4 hours ago' },
+]
+
+// [Admin Req 11] Type ของการแจ้งเตือนในหน้า Notification ของ Admin
+// Notification & {...} = มีทุก field ของ Notification และเพิ่ม field ใหม่
+export type AdminNotification = Notification & {
+  articleId: number // บทความที่เกี่ยวข้อง ใช้สร้างลิงก์ของปุ่ม View
+  comment?: string // ข้อความคอมเมนต์ (? = ไม่มีก็ได้ เช่น การกดไลก์)
+}
+
+// [Admin Req 11] ข้อมูลการแจ้งเตือนจำลองของหน้า Notification
+export const mockAdminNotifications: AdminNotification[] = [
+  {
+    id: 1,
+    name: 'Jacob Lash',
+    message: 'Commented on your article: The Fascinating World of Cats: Why We Love Our Furry Friends.',
+    comment:
+      'I loved this article! It really explains why my cat is so independent yet loving. The purring section was super interesting.',
+    time: '4 hours ago',
+    articleId: 2,
+  },
+  {
+    id: 2,
+    name: 'Jacob Lash',
+    message: 'liked your article: The Fascinating World of Cats: Why We Love Our Furry Friends.',
+    time: '4 hours ago',
+    articleId: 2,
+  },
+]

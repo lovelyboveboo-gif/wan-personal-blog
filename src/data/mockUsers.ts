@@ -9,6 +9,8 @@ export type User = {
   email: string
   password: string
   avatar?: string // [Member Req 2] URL ของรูปโปรไฟล์ (? = ไม่มีก็ได้ จะแสดงรูป default)
+  role?: 'admin' // [Admin] มีค่าเป็น 'admin' เฉพาะผู้ดูแล (? = ผู้ใช้ทั่วไปไม่มีค่านี้)
+  bio?: string // [Admin Req 10] แนะนำตัวสั้น ๆ แสดงในหน้า Profile ของ Admin
 }
 
 // [Auth Req 3, 4] ข้อมูลผู้ใช้จำลอง (Mock Data) ใช้ทดสอบกรณีข้อมูลซ้ำและการ Log in
@@ -27,5 +29,16 @@ export const mockUsers: User[] = [
     username: 'testuser',
     email: 'test@example.com',
     password: 'password123',
+  },
+  // [Admin] ผู้ดูแลตาม Figma ใช้ Log in ที่ /admin/login และเป็นเจ้าของข้อมูลในหน้า Admin
+  {
+    name: 'Thompson P.',
+    username: 'thompson',
+    email: 'adminthompson@gmail.com',
+    password: 'password123',
+    avatar:
+      'https://res.cloudinary.com/dcbpjtd1r/image/upload/v1728449784/my-blog-post/xgfy0xnvyemkklcqodkg.jpg',
+    role: 'admin',
+    bio: 'I am a pet enthusiast and freelance writer who specializes in animal behavior and care.',
   },
 ]

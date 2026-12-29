@@ -12,7 +12,8 @@ import {
 } from '@/components/ui/dropdown-menu'
 import UserAvatar from '@/components/UserAvatar'
 // [Member Req 4] Import ข้อมูลการแจ้งเตือนจำลอง
-import { mockNotifications } from '@/data/mockNotifications'
+// [Admin] เพิ่มการแจ้งเตือนของผู้ดูแล
+import { mockAdminMenuNotifications, mockNotifications } from '@/data/mockNotifications'
 import type { User } from '@/data/mockUsers'
 
 // [Member Req 4] กำหนด Type ของ Prop
@@ -33,6 +34,10 @@ const menuItemClass = 'cursor-pointer gap-3 px-4 py-3 text-base font-medium text
 
 // [Member Req 4] ส่วนขวาของ Navbar เมื่อเข้าสู่ระบบแล้ว: ปุ่มแจ้งเตือน และเมนูของผู้ใช้
 function MemberMenu({ user, onLogout }: MemberMenuProps) {
+  // [Admin] ผู้ดูแลเห็นการแจ้งเตือนคนละชุดกับผู้ใช้ทั่วไป
+  const isAdmin = user.role === 'admin'
+  const notifications = isAdmin ? mockAdminMenuNotifications : mockNotifications
+
   return (
     <div className="flex items-center gap-3">
       {/* [Member Req 4] ปุ่มกระดิ่ง กดแล้วแสดงรายการแจ้งเตือน */}
@@ -41,9 +46,11 @@ function MemberMenu({ user, onLogout }: MemberMenuProps) {
           <button
             type="button"
             aria-label="Notifications"
-            className="flex size-10 cursor-pointer items-center justify-center rounded-full border border-stone-200 bg-white text-stone-500 hover:bg-stone-100"
+            className="relative flex size-10 cursor-pointer items-center justify-center rounded-full border border-stone-200 bg-white text-stone-500 hover:bg-stone-100"
           >
             <Bell className="size-5" strokeWidth={1.5} />
+            {/* [Admin] จุดแดงมุมขวาบนของกระดิ่งตาม Figma ของ Admin */}
+            {isAdmin && <span className="absolute top-0 right-0 size-2 rounded-full bg-[#EB5164]" />}
           </button>
         </DropdownMenuTrigger>
         {/* [Responsive] กว้าง 362px ตาม Figma แต่ไม่เกินความกว้างจอ Mobile */}
@@ -53,7 +60,7 @@ function MemberMenu({ user, onLogout }: MemberMenuProps) {
           className="w-[362px] max-w-[calc(100vw-2rem)] rounded-xl bg-white p-2"
         >
           {/* วนลูปแสดงการแจ้งเตือนทีละรายการ */}
-          {mockNotifications.map((item) => (
+          {notifications.map((item) => (
             <DropdownMenuItem key={item.id} className="items-start gap-3 p-2">
               <UserAvatar src={item.avatar} name={item.name} className="size-12" />
               <div>
